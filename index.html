@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Princess 👸</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .content {
+            text-align: center;
+            max-width: 400px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        #initialScreen {
+            display: block;
+        }
+        #quizContainer {
+            display: none;
+        }
+        #finalMessage {
+            display: none;
+            margin-top: 20px;
+        }
+        form {
+            margin-top: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <div id="initialScreen">
+            <h1>Happy Birthday My Princess 👸</h1>
+            <button onclick="startQuiz()">Click To Open</button>
+        </div>
+        <div id="quizContainer">
+            <h1>Happy Birthday My Princess 👸</h1>
+            <form id="quizForm">
+                <label id="q1Label">1. What is my favorite car?<br>
+                    <input type="radio" name="q1" value="a"> a) Lambo<br>
+                    <input type="radio" name="q1" value="b"> b) BMW<br>
+                    <input type="radio" name="q1" value="c"> c) Nissan<br>
+                    <input type="radio" name="q1" value="d"> d) Ride the same car
+                </label>
+                <button type="button" onclick="checkQ1()">Submit Answer</button>
+            </form>
+        </div>
+        <div id="finalMessage">
+            <p>Your answers:<br>1. D<br>2. D<br>I Love You My Beloved Wife 💋😘</p>
+            <button onclick="openLovePage()">Open</button>
+        </div>
+    </div>
+    <script>
+        function startQuiz() {
+            document.getElementById('initialScreen').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+        }
+
+        function checkQ1() {
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            if (!q1) {
+                alert("Please select an answer!");
+                return;
+            }
+            if (q1 !== 'd') {
+                alert("I love riding the same car honey 😜");
+                // Reset radio buttons
+                document.querySelectorAll('input[name="q1"]').forEach(radio => radio.checked = false);
+                return;
+            }
+            // Hide Q1 and show Q2
+            document.getElementById('q1Label').style.display = 'none';
+            document.querySelector('#quizForm button').onclick = checkQ2;
+            document.querySelector('#quizForm button').innerText = 'Submit Answer';
+            document.getElementById('q1Label').innerHTML = `
+                2. Favorite thing to do with me?<br>
+                <input type="radio" name="q2" value="a"> a) Cuddling<br>
+                <input type="radio" name="q2" value="b"> b) Hug<br>
+                <input type="radio" name="q2" value="c"> c) Kiss<br>
+                <input type="radio" name="q2" value="d"> d) Spend time together
+            `;
+            document.getElementById('q1Label').style.display = 'block';
+        }
+
+        function checkQ2() {
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            if (!q2) {
+                alert("Please select an answer!");
+                return;
+            }
+            if (q2 !== 'd') {
+                alert("Honey, let's spend time together! 🥰");
+                // Reset radio buttons
+                document.querySelectorAll('input[name="q2"]').forEach(radio => radio.checked = false);
+                return;
+            }
+            // Hide quiz and show final message
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('finalMessage').style.display = 'block';
+        }
+
+        function openLovePage() {
+            // Open a new page with love background and special love games
+            let newWindow = window.open('', '_blank');
+            newWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Love Page</title>
+                    <style>
+                        body {
+                            margin: 0;
+                            height: 100vh;
+                            background: linear-gradient(to bottom, #ff69b4, #ff1493);
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: center;
+                            align-items: center;
+                            font-family: Arial, sans-serif;
+                            color: white;
+                            text-align: center;
+                            overflow: hidden;
+                        }
+                        .hearts {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            pointer-events: none;
+                        }
+                        .heart {
+                            position: absolute;
+                            font-size: 2em;
+                            animation: float 5s infinite ease-in-out;
+                        }
+                        @keyframes float {
+                            0%, 100% { transform: translateY(100vh) rotate(0deg); }
+                            50% { transform: translateY(-10vh) rotate(180deg); }
+                        }
+                        h1 {
+                            font-size: 4em;
+                            z-index: 1;
+                            margin-bottom: 20px;
+                        }
+                        .game-buttons {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+                            z-index: 1;
+                        }
+                        button {
+                            font-size: 1.5em;
+                            padding: 10px 20px;
+                            background-color: #4B0082;
+                            color: white;
+                            border: none;
+                            border-radius: 5px;
+                            cursor: pointer;
+                        }
+                        button:hover {
+                            background-color: #800080;
+                        }
+                        #message {
+                            font-size: 1.5em;
+                            margin-top: 20px;
+                            z-index: 1;
+                        }
+                        #quizArea, #heartArea {
+                            display: none;
+                            margin-top: 20px;
+                            z-index: 1;
+                        }
+                        #popup {
+                            display: none;
+                            position: fixed;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+                            max-width: 500px;
+                            z-index: 1000;
+                            text-align: left;
+                            color: black;
+                        }
+                        #popup h2 {
+                            font-weight: bold;
+                            color: #ff69b4;
+                        }
+                        #popup p {
+                            margin: 10px 0;
+                        }
+                        #popup .bold-text {
+                            font-weight: bold;
+                        }
+                        #overlay {
+                            display: none;
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(0,0,0,0.5);
+                            z-index: 999;
+                        }
+                        @media (max-width: 600px) {
+                            h1 { font-size: 2em; }
+                            .heart { font-size: 1.5em; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>I Love You Forever! 💖</h1>
+                    <div class="game-buttons">
+                        <button onclick="playLoveGame()">Click Here👊 (Love Messages)</button>
+                        <button onclick="startLoveQuiz()">Play Love Quiz</button>
+                        <button onclick="startHeartCollector()">Collect Hearts</button>
+                    </div>
+                    <div id="message"></div>
+                    <div id="quizArea">
+                        <p id="quizQuestion"></p>
+                        <input type="text" id="quizAnswer" placeholder="Your answer">
+                        <button onclick="checkQuizAnswer()">Submit</button>
+                    </div>
+                    <div id="heartArea">
+                        <p>Hearts Collected: <span id="heartCount">0</span> 💖</p>
+                        <button onclick="collectHeart()">Click to Collect a Heart!</button>
+                    </div>
+                    <button onclick="showPopup()" style="margin-top: 20px;">Read carefully!</button>
+                    <div class="hearts">
+                        <div class="heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+                        <div class="heart" style="left: 20%; animation-delay: 1s;">💕</div>
+                        <div class="heart" style="left: 30%; animation-delay: 2s;">❤️</div>
+                        <div class="heart" style="left: 40%; animation-delay: 3s;">💕</div>
+                        <div class="heart" style="left: 50%; animation-delay: 4s;">❤️</div>
+                        <div class="heart" style="left: 60%; animation-delay: 5s;">💕</div>
+                        <div class="heart" style="left: 70%; animation-delay: 6s;">❤️</div>
+                        <div class="heart" style="left: 80%; animation-delay: 7s;">💕</div>
+                        <div class="heart" style="left: 90%; animation-delay: 8s;">❤️</div>
+                    </div>
+                    <div id="overlay" onclick="hidePopup()"></div>
+                    <div id="popup">
+                        <h2>I Love You My Princess</h2>
+                        <p>happy birthday my dear little princess.</p>
+                        <p>hope you will read this I have always loved you for real I don't have expensive gifts to give you this time I am givng this a little surprise that no one ever give you. I just want to give you a gift but we are very far and long distance so this is my gift for you hope you will take this gift.After you settle to KTM I will make sure that I will be always there for your birthday with a gif for this last time this is only I can give you so please honey accept it.</p>
+                        <p>I have always loved you from starting and I will always love you till the end if we don't brkup in middle.there is nothing I need because what I need you have always give me you give me the best gift I have ever geted you give me the love,your care,your support,your trust towards me you have gave everthing to me and I just want you to be with me forever.i will always make sure that I will give the best love in the world that no one has ever gave me I know we are not connected by blood by we have deep conections so I know I can do it. I will give the whole heart for you and I have already gaved you from the starting line so my dear babe I will be always there for you to support and I promoise I will never ever breakdown your trust.</p>
+                        <p>I will always love you my princess.I will be always there for you Once again,Happy birthday my dear princess.Hope you will achieve everything you have wished.</p>
+                        <p class="bold-text">HAPPY BIRTHDAY TO YOU.THANK YOU SO MUCH FOR COMMING INTO MY LIFE❤️❤️</p>
+                        <button onclick="hidePopup()">Close</button>
+                    </div>
+                    <script>
+                        // Game 1: Love Messages
+                        let messages = [
+                            "You make my heart skip a beat every time I see you! 💓",
+                            "I love the way you laugh – it's my favorite sound. 😍",
+                            "Being with you feels like home. 🏡❤️",
+                            "You're my everything, my princess, my queen. 👸",
+                            "I can't imagine life without your smile. 😘",
+                            "You complete me in ways I never knew possible. 💕",
+                            "Happy Birthday! May your day be as amazing as you are. 🎉",
+                            "I love you more than words can say. Forever and always. 💋"
+                        ];
+                        let currentIndex = 0;
+                        function playLoveGame() {
+                            document.getElementById('quizArea').style.display = 'none';
+                            document.getElementById('heartArea').style.display = 'none';
+                            document.getElementById('message').style.display = 'block';
+                            if (currentIndex < messages.length) {
+                                document.getElementById('message').innerText = messages[currentIndex];
+                                currentIndex++;
+                            } else {
+                                document.getElementById('message').innerText = "That's all for now, but my love for you is endless! 💖";
+                                currentIndex = 0; // Reset for replay
+                            }
+                        }
+
+                        // Game 2: Love Quiz
+                        let quizQuestions = [
+                            { question: "What is my favorite color?", answer: "blue" },
+                            { question: "Where did we first meet?", answer: "online" },
+                            { question: "Timi ma sabai bhanda man parne chij k hola?", answer: "everything" },
+                            { question: "What is my favorite food?", answer: "lips" },
+                            { question: "What is your favorite memory with me?", answer: "our first kiss" },
+                            { question: "What do I call you?", answer: "princess" },
+                            { question: "Where would I take you on a date?", answer: "switzerland" },
+                            { question: "What is my dream?", answer: "to travel the world with you" },
+                            { question: "What makes you happy?", answer: "your smile" },
+                            { question: "What is my pet name for you?", answer: "baby" },
+                            { question: "Kun song le malai timro samjhana garauxa?", answer: "blue" },
+                            { question: "saukh k hola malai?", answer: "reading about pratima life" },
+                            { question: "timro muskan le malai k garxa?", answer: "mero din banxa" },
+                            { question: "What is our anniversary date?", answer: "feb 11" },
+                            { question: "What is my favorite movie?", answer: "romance" },
+                            { question: "Ma sad bhako bela k garxy?", answer: "ma sanga bolnu hunxa" },
+                            { question: "What is your favorite thing about me?", answer: "my whole body" },
+                            { question: "What is my favorite season?", answer: "winter" },
+                            { question: "What do I love to do with you?", answer: "cuddle" },
+                            { question: "What is my favorite animal?", answer: "dog" },
+                            { question: "What is your favorite color?", answer: "blue" },
+                            { question: "What do I say when I miss you?", answer: "i love you" },
+                            { question: "What is our favorite inside joke?", answer: "the dance" }
+                        ];
+                        let quizIndex = 0;
+                        function startLoveQuiz() {
+                            document.getElementById('message').style.display = 'none';
+                            document.getElementById('heartArea').style.display = 'none';
+                            document.getElementById('quizArea').style.display = 'block';
+                            if (quizIndex < quizQuestions.length) {
+                                document.getElementById('quizQuestion').innerText = quizQuestions[quizIndex].question;
+                                document.getElementById('quizAnswer').value = '';
+                            } else {
+                                document.getElementById('quizQuestion').innerText = "Quiz complete! You're amazing! 💖";
+                                quizIndex = 0;
+                            }
+                        }
+                        function checkQuizAnswer() {
+                            let userAnswer = document.getElementById('quizAnswer').value.toLowerCase();
+                            if (userAnswer === quizQuestions[quizIndex].answer.toLowerCase()) {
+                                alert("Correct! 😘");
+                            } else {
+                                alert("Try again! Hint: Think about us. 💕");
+                                return;
+                            }
+                            quizIndex++;
+                            startLoveQuiz();
+                        }
+
+                        // Game 3: Heart Collector
+                        let heartCount = 0;
+                        function startHeartCollector() {
+                            document.getElementById('message').style.display = 'none';
+                            document.getElementById('quizArea').style.display = 'none';
+                            document.getElementById('heartArea').style.display = 'block';
+                        }
+                        function collectHeart() {
+                            heartCount++;
+                            document.getElementById('heartCount').innerText = heartCount;
+                            if (heartCount >= 99) {
+                                alert("Damn Babe Sorry for this effortttt😭 Thank You Honey💋💋");
+                                heartCount = 0;
+                                document.getElementById('heartCount').innerText = heartCount;
+                            }
+                        }
+
+                        function showPopup() {
+                            document.getElementById('overlay').style.display = 'block';
+                            document.getElementById('popup').style.display = 'block';
+                        }
+
+                        function hidePopup() {
+                            document.getElementById('overlay').style.display = 'none';
+                            document.getElementById('popup').style.display = 'none';
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `);
+        }
+    </script>
+</body>
+</html>
